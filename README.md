@@ -1,11 +1,26 @@
-<div align="center">
+# Bar Casa Montjuïc - Analytics Dashboard
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Dashboard interactivo para visualizar y comparar métricas de negocio (comensales, ticket medio, transacciones y fidelización) entre el primer trimestre de 2025 y 2026.
 
-  <h1>Built with AI Studio</h2>
+## 📊 Características
+- **Comparativa Interactiva:** Visualización clara de KPIs (2025 vs 2026).
+- **Gráficos Dinámicos:** Implementados con Recharts (Barras y Líneas).
+- **Insights de Negocio:** Análisis automático basado en las variaciones de datos.
+- **Diseño Responsive:** Optimizado para escritorio y dispositivos móviles con Tailwind CSS.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 🛠️ Tecnologías
+- [React 19](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Recharts](https://recharts.org/)
+- [Lucide React](https://lucide.dev/)
+- [Motion](https://motion.dev/)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 🚀 Instalación Local
+```bash
+npm install
+npm run dev
+```
 
-</div>
+## 📝 Despliegue
+Consulta la [Guía de Despliegue](./DEPLOYMENT.md) para subir el proyecto a GitHub y Vercel.

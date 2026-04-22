@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --color-background: #f2f2f7;
+  --color-card: #ffffff;
+  --color-border: #d1d1d6;
+  --color-accent: #0071e3;
+  --color-danger: #ff3b30;
+  --color-success: #34c759;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: #1d1d1f;
+    @apply antialiased tracking-tight;
+  }
+}
+
+.apple-card {
+  @apply bg-white rounded-[22px] border border-black/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] transition-all duration-500 overflow-hidden;
+}
+
+.apple-blur {
+  @apply backdrop-blur-xl bg-[#f2f2f7]/80;
+}
+
