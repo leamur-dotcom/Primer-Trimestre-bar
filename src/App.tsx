@@ -55,7 +55,8 @@ const SUMMARY_TABLE = [
   { kpi: 'Reservas (PAX)', v2025: [null, null, null, 3687], v2026: [null, null, null, 3511], var: '-4.8%' },
   { kpi: 'No Shows', v2025: [null, null, null, 169], v2026: [null, null, null, 182], var: '+7.7%' },
   { kpi: 'Ticket/comensal (€)', v2025: [31.12, 34.19, 33.20, 32.74], v2026: [36.82, 36.12, 39.21, 37.39], var: '+14.2%' },
-  { kpi: 'Valoración Media', v2025: [null, null, null, 9.08], v2026: [null, null, null, 8.23], var: '-9.3%' },
+  { kpi: 'Valoración Int. (Restoo)', v2025: [null, null, null, 9.08], v2026: [null, null, null, 8.23], var: '-9.3%' },
+  { kpi: 'Nota Google (Maps)', v2025: [null, null, null, 4.8], v2026: [null, null, null, 4.2], var: '-12.5%' },
   { kpi: 'Opiniones Totales', v2025: [null, null, null, 136], v2026: [null, null, null, 69], var: '-49.3%' },
   { kpi: 'Ahorro comisiones (€)', v2025: [null, null, null, 4482], v2026: [null, null, null, 3426], var: '-23.6%' },
   { kpi: 'Clientes recurrentes', v2025: [148, 114, 117, 449], v2026: [71, 85, 92, 352], var: '-21.6%' },
@@ -161,11 +162,12 @@ export default function App() {
         <section>
           <SectionHeader title="Analíticas" icon={Users} subtitle="Panel de rendimiento operativo y satisfacción del trimestre." />
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-            <KPICard label="Gasto Medio" value="37,39 €" sub="ENE/MAR 2026" icon={Ticket} trend={{ val: "+14.2%", isUp: true }} />
-            <KPICard label="Visitas (PAX)" value="2.343" sub="Asistencia Real" icon={Users} trend={{ val: "-11.3%", isUp: false }} />
-            <KPICard label="Satisfacción" value="8,23" sub="Nota Media" icon={Star} trend={{ val: "-9.3%", isUp: false }} />
-            <KPICard label="Retención" value="352" sub="Recurrentes" icon={Heart} trend={{ val: "-21.6%", isUp: false }} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-10">
+            <KPICard label="Gasto Medio" value="37,39 €" sub="Ticket Medio" icon={Ticket} trend={{ val: "+14.2%", isUp: true }} />
+            <KPICard label="Visitas (PAX)" value="2.343" sub="Asistencia Total" icon={Users} trend={{ val: "-11.3%", isUp: false }} />
+            <KPICard label="Reputación Google" value="4,2" sub="Nota (Máx 5)" icon={Star} trend={{ val: "-12.5%", isUp: false }} />
+            <KPICard label="Valorización Int." value="8,23" sub="Nota (Máx 10)" icon={Star} trend={{ val: "-9.3%", isUp: false }} />
+            <KPICard label="Fidelización" value="352" sub="Recurrentes" icon={Heart} trend={{ val: "-21.6%", isUp: false }} />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -297,11 +299,34 @@ export default function App() {
             </div>
           </div>
 
-          <InsightBox 
-            title="Diagnóstico Ejecutivo T1 2026"
-            type="danger"
-            content="T1 2026 marca un cambio de ciclo crítico. Aunque el negocio mantiene un resultado de explotación positivo (+604€), la rentabilidad ha colapsado un -92,4% respecto al año anterior. Este descenso se explica por una caída del -15,9% en la facturación total, que la notable mejora en la eficiencia de costes (+14,3% en aprovisionamientos y +16,6% en gastos operativos) no ha logrado compensar. Estratégicamente, el éxito del nuevo ticket medio (+14,2%) se ve eclipsado por una 'crisis de volumen': tenemos un -11,3% menos de visitas (PAX) y una pérdida alarmante del -21,6% en clientes recurrentes. Lo más grave es el deterioro de la experiencia: la caída en valoración (de 9.08 a 8.23) y el desplome del feedback (-49%) sugieren que el cliente percibe menos valor, lo que sumado al aumento de No Shows (+7,7%), indica una desconexión con la marca. Urge recuperar la calidad percibida y el flujo de clientes antes de que la eficiencia operativa sea insuficiente para sostener el margen."
-          />
+          <div className="space-y-6 my-16">
+            <InsightBox 
+              title="Diagnóstico Estratégico Situacional: T1 2026"
+              type="danger"
+              content="T1 2026 marca un cambio de ciclo crítico. Aunque el negocio mantiene un resultado de explotación positivo (+604€), la rentabilidad ha colapsado un -92,4% respecto al año anterior debido a una caída del -15,9% en la facturación total, que la notable mejora en la eficiencia de costes (+14,3% en aprovisionamientos y +16,6% en gastos operativos) no ha logrado compensar. Estratégicamente, el éxito del nuevo ticket medio (+14,2%) se ve eclipsado por una grave 'crisis de volumen' y fidelidad: las visitas (PAX) caen un -11,3% y perdemos el 'colchón' de clientes recurrentes (-21,6%). El cruce de datos revela un desajuste entre la oferta y la ejecución operativa; la nota de Google identifica los Sábados (3.8) como el foco de pérdida de prestigio por lentitud en cocina y sala. El deterioro de la experiencia —caída en valoración (de 9.08 a 8.23) y desplome del feedback (-49%)— sugiere que el cliente percibe menos valor, lo que sumado al aumento de No Shows (+7,7%), indica una desconexión emocional con la marca. Urge recuperar la calidad percibida y el flujo de clientes antes de que la eficiencia operativa sea insuficiente para sostener el margen."
+            />
+
+            <div className="apple-card p-10 bg-white">
+              <h4 className="text-xl font-bold text-[#1d1d1f] mb-6 flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-accent" />
+                Recomendaciones Estratégicas
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="space-y-2">
+                  <p className="text-sm font-bold uppercase tracking-widest text-[#86868b]">1. Refuerzo Operativo</p>
+                  <p className="text-[14px] text-[#424245]">Auditoría de procesos en cocina los sábados para reducir drásticamente los tiempos de salida.</p>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-sm font-bold uppercase tracking-widest text-[#86868b]">2. Plan de Fidelización</p>
+                  <p className="text-[14px] text-[#424245]">Implementar acciones directas vía base de datos Restoo para recuperar al cliente recurrente perdido en 2026.</p>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-sm font-bold uppercase tracking-widest text-[#86868b]">3. Gestión de Reputación</p>
+                  <p className="text-[14px] text-[#424245]">Campaña activa para incentivar reseñas positivas en clientes satisfechos y diluir el impacto de las críticas negativas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
       </main>
